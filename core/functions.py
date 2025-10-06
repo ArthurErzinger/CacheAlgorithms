@@ -3,7 +3,7 @@ import os
 import json
 from algorithms.LRU import lru_substituir
 #from algorithms.FIFO import
-#from algorithms.Second_Chance import
+from algorithms.Second_Chance import second_chance_substituir
 
 
 def check_cache(cache, texto_escolhido):
@@ -31,7 +31,7 @@ def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
     if algoritmo_escolhido == "LRU":
         lru_substituir(cache, texto_escolhido)
     elif algoritmo_escolhido == "FIFO":
-        pass
+        #second_chance_substituir()
     elif algoritmo_escolhido == "Second_Chance":
         pass
     else:
