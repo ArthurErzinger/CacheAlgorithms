@@ -1,5 +1,5 @@
 from core.functions import *
-from simulation.simulator import *
+#from simulation.simulator import *
 import time
 
 
