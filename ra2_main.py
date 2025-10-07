@@ -1,27 +1,40 @@
+# ra2_main.py
+
 from core.functions import *
-#from simulation.simulator import *
+from simulation.simulator import *
 import time
 
+cache = {}
 
-cache = {
-    20: {"conteudo": "texto 1", "freq": 2, "last_used": time.time() - 10000},
-    2: {"conteudo": "texto 2", "freq": 1, "last_used": time.time() - 75},
-    3: {"conteudo": "texto 3", "freq": 5, "last_used": time.time() - 60},
-    4: {"conteudo": "texto 4", "freq": 3, "last_used": time.time() - 45},
-    5: {"conteudo": "texto 5", "freq": 1, "last_used": time.time() - 30},
-    6: {"conteudo": "texto 6", "freq": 2, "last_used": time.time() - 15},
-    7: {"conteudo": "texto 7", "freq": 4, "last_used": time.time() - 10},
-    8: {"conteudo": "texto 8", "freq": 3, "last_used": time.time() - 5},
-    9: {"conteudo": "texto 9", "freq": 1, "last_used": time.time() - 120},
-    10: {"conteudo": "texto 10", "freq": 6, "last_used": time.time() - 2}
-}
+tamanho_maximo = 10
 
+while True:
+    try:
+        print("\n=== SISTEMA DE LEITURA - TEXTO É VIDA ===")
+        print("Digite o número do texto que deseja abrir. (1-100)")
+        print("Digite 0 para sair.")
+        print("Digite -1 para entrar no modo de simulação.\n")
+        escolha = int(input("Número do texto: "))
 
-tamanho_máximo = 10
+        if escolha == 0:
+            print("Encerrando o programa...")
+            print(cache)
+            break
 
-texto_escolhido = int(input("Qual texto você deseja? "))
+        elif escolha == -1:
+            print("\nEntrando no modo de simulação...\n")
+            modo_simulacao()
+            print("\nSimulação concluída.\n")
 
-check_cache(cache, texto_escolhido)
-print(cache)
+        elif 1 <= escolha <= 100:
+            inicio = time.perf_counter()
+            check_cache(cache, escolha, tamanho_maximo)
+            fim = time.perf_counter()
+            tempo_ms = (fim - inicio) * 1000
+            print(f"Levou {tempo_ms} ms")
 
-#simular_usuario(cache, "aleatorio")
+        else:
+            print("Escolha inválida. Digite um número entre 1 e 100, -1 ou 0.")
+
+    except ValueError:
+        print("Entrada inválida. Digite um número inteiro.")

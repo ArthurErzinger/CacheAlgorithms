@@ -2,22 +2,24 @@ import time
 import os
 import json
 from algorithms.LRU import lru_substituir
-#from algorithms.FIFO import
-from algorithms.Second_Chance import second_chance_substituir
+from algorithms.FIFO import fifo_substituir
+from algorithms.SecondChance import second_chance_substituir
 
 
-def check_cache(cache, texto_escolhido):
+def check_cache(cache, texto_escolhido, tamanho_maximo):
     algoritmo_escolhido = load_algoritmo()
 
     # Percorre todos os itens do cache
     for chave, valor in cache.items():
         # Se o texto escolhido estiver no cache, ele simplesmente será printado no terminal e encerrará a função
         if chave == texto_escolhido:
+            cache[chave]["last_used"] = time.time()
+            cache[chave]["R"] = 1
             print_cache(cache, texto_escolhido)
             return None
 
     # Se terminar o loop sem encontrar, ele irá atrás do texto usando o indice e irá inclui-lo no cache
-    if check_tamanho(cache) == True:
+    if check_tamanho(cache, tamanho_maximo) == True:
         retirar_texto(cache, texto_escolhido, algoritmo_escolhido)
         inserir_texto(cache, texto_escolhido)
     else:
@@ -31,9 +33,9 @@ def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
     if algoritmo_escolhido == "LRU":
         lru_substituir(cache, texto_escolhido)
     elif algoritmo_escolhido == "FIFO":
-        #second_chance_substituir()
-    elif algoritmo_escolhido == "Second_Chance":
         pass
+    elif algoritmo_escolhido == "Second Chance":
+        second_chance_substituir(cache, texto_escolhido, 0)
     else:
         pass
 
@@ -48,7 +50,7 @@ def carregar_texto(texto_escolhido):
 
 def inserir_texto(cache, texto_escolhido):
     texto = carregar_texto(texto_escolhido)
-    cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time()}
+    cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time(), "R": 1}
     return None
 
 def print_cache(cache, texto_escolhido):
@@ -57,8 +59,8 @@ def print_cache(cache, texto_escolhido):
 
     return None
 
-def check_tamanho(cache):
-    if len(cache) >= 10:
+def check_tamanho(cache, tamanho_maximo):
+    if len(cache) >= tamanho_maximo:
         return True
     else:
         return False
