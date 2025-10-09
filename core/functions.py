@@ -3,7 +3,7 @@ import os
 import json
 from algorithms.LRU import lru_substituir
 from algorithms.FIFO import fifo_substituir
-from algorithms.SecondChance import second_chance_substituir
+from algorithms.MRU import mru_substituir
 
 
 def check_cache(cache, texto_escolhido, tamanho_maximo):
@@ -14,7 +14,6 @@ def check_cache(cache, texto_escolhido, tamanho_maximo):
         # Se o texto escolhido estiver no cache, ele simplesmente será printado no terminal e encerrará a função
         if chave == texto_escolhido:
             cache[chave]["last_used"] = time.time()
-            cache[chave]["R"] = 1
             print_cache(cache, texto_escolhido)
             return None
 
@@ -34,8 +33,8 @@ def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
         lru_substituir(cache, texto_escolhido)
     elif algoritmo_escolhido == "FIFO":
         pass
-    elif algoritmo_escolhido == "Second Chance":
-        second_chance_substituir(cache, texto_escolhido, 0)
+    elif algoritmo_escolhido == "MRU":
+        mru_substituir(cache, texto_escolhido)
     else:
         pass
 
@@ -50,7 +49,7 @@ def carregar_texto(texto_escolhido):
 
 def inserir_texto(cache, texto_escolhido):
     texto = carregar_texto(texto_escolhido)
-    cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time(), "R": 1}
+    cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time()}
     return None
 
 def print_cache(cache, texto_escolhido):

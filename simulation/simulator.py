@@ -5,14 +5,13 @@ import matplotlib.pyplot as plt
 import os
 from algorithms.FIFO import fifo_substituir
 from algorithms.LRU import lru_substituir
-from algorithms.SecondChance import second_chance_substituir
+from algorithms.MRU import mru_substituir
 
 def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func):
     cache = {}
     total_hits = 0
     total_misses = 0
     tempos = []
-    ponteiro = 0  # usado pelo SecondChance
 
     for _ in range(200):
         texto_escolhido = int(sorteio_func())  # garante que é inteiro
@@ -21,7 +20,6 @@ def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func):
         # --- Se o texto já está no cache → HIT
         if texto_escolhido in cache:
             total_hits += 1
-            cache[texto_escolhido]["R"] = 1  # marca como usado
             cache[texto_escolhido]["last_used"] = time.time()  # atualiza timestamp
 
         # --- Se o texto não está no cache → MISS
@@ -47,7 +45,6 @@ def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func):
         "misses": total_misses,
         "tempo_medio_ms": (sum(tempos) / len(tempos)) * 1000
     }
-
 
 def modo_simulacao():
     # 3 funções de sorteio diferentes
