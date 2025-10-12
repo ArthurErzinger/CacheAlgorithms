@@ -16,13 +16,13 @@ def sorteio_ponderado():
     pesos = [0.43 if 30 <= i <= 40 else 0.57 / 90 for i in range(1, 101)]
     return random.choices(range(1, 101), weights=pesos, k=1)[0]
 
-def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func):
+def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func, simulation_runs, cache_size):
     cache = {}
     total_hits = 0
     total_misses = 0
     tempos = []
 
-    for _ in range(200):
+    for _ in range(simulation_runs):
         texto_escolhido = int(sorteio_func())  # garante que é inteiro
         inicio = time.perf_counter()
 
@@ -36,7 +36,7 @@ def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func):
             total_misses += 1
 
             # Se o cache estiver cheio, substitui usando o algoritmo correspondente
-            if len(cache) >= 10:
+            if len(cache) >= cache_size:
                 if func_substituir.__name__ == "second_chance_substituir":
                     ponteiro = func_substituir(cache, texto_escolhido, ponteiro)
                 else:

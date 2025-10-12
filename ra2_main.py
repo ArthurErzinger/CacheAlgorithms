@@ -6,7 +6,9 @@ import time
 
 cache = {}
 
-tamanho_maximo = 10
+
+settings = load_settings()
+tamanho_maximo = settings["cache_size"]
 
 while True:
     try:
@@ -18,7 +20,6 @@ while True:
 
         if escolha == 0:
             print("Encerrando o programa...")
-            print(cache)
             break
 
         elif escolha == -1:

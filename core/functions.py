@@ -7,16 +7,21 @@ from algorithms.FIFO import fifo_substituir
 from algorithms.MRU import mru_substituir
 
 
+def load_settings():
+    with open("core/settings.json", "r", encoding="utf-8") as arquivo:
+        return json.load(arquivo)
+
 def check_cache(cache, texto_escolhido, tamanho_maximo):
-    algoritmo_escolhido = load_algoritmo()
+    settings = load_settings()
+    algoritmo_escolhido = settings["algorithm"]
 
     # Percorre todos os itens do cache
     for chave, valor in cache.items():
         # Se o texto escolhido estiver no cache, ele simplesmente será printado no terminal e encerrará a função
         if chave == texto_escolhido:
             cache[chave]["last_used"] = time.time()
-            print_cache(cache, texto_escolhido)
-            return None
+            print(cache[chave]["conteudo"])
+            return
 
     # Se terminar o loop sem encontrar, ele irá atrás do texto usando o indice e irá inclui-lo no cache
     time.sleep(random.uniform(0.001, 0.01)) #Simular uma leitura em um disco com leitura lenta
@@ -31,14 +36,18 @@ def check_cache(cache, texto_escolhido, tamanho_maximo):
     return None
 
 def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
-    if algoritmo_escolhido == "LRU":
-        lru_substituir(cache, texto_escolhido)
-    elif algoritmo_escolhido == "FIFO":
-        fifo_substituir(cache, texto_escolhido)
-    elif algoritmo_escolhido == "MRU":
-        mru_substituir(cache, texto_escolhido)
+    algoritmos = {
+        "LRU": lru_substituir,
+        "FIFO": fifo_substituir,
+        "MRU": mru_substituir
+    }
+
+    func = algoritmos.get(algoritmo_escolhido)
+
+    if func:
+        func(cache, texto_escolhido)
     else:
-        return print("Algoritmo não reconhecido")
+        print("Algoritmo não reconhecido")
 
 def carregar_texto(texto_escolhido):
     # Monta o caminho completo até o arquivo
@@ -54,19 +63,6 @@ def inserir_texto(cache, texto_escolhido):
     cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time()}
     return None
 
-def print_cache(cache, texto_escolhido):
-    texto = cache[texto_escolhido]["conteudo"]
-    print(texto)
-
-    return None
 
 def check_tamanho(cache, tamanho_maximo):
-    if len(cache) >= tamanho_maximo:
-        return True
-    else:
-        return False
-
-def load_algoritmo():
-    with open("core/settings.json", "r", encoding="utf-8") as arquivo:
-        configuracoes = json.load(arquivo)
-        return configuracoes["algorithm"]
+    return len(cache) >= tamanho_maximo
