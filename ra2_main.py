@@ -6,7 +6,7 @@ import time
 
 cache = {}
 
-tamanho_maximo = 3
+tamanho_maximo = 10
 
 while True:
     try:

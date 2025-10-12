@@ -1,6 +1,7 @@
 import time
 import os
 import json
+import random
 from algorithms.LRU import lru_substituir
 from algorithms.FIFO import fifo_substituir
 from algorithms.MRU import mru_substituir
@@ -18,7 +19,8 @@ def check_cache(cache, texto_escolhido, tamanho_maximo):
             return None
 
     # Se terminar o loop sem encontrar, ele irá atrás do texto usando o indice e irá inclui-lo no cache
-    if check_tamanho(cache, tamanho_maximo) == True:
+    time.sleep(random.uniform(0.001, 0.01)) #Simular uma leitura em um disco com leitura lenta
+    if check_tamanho(cache, tamanho_maximo):
         retirar_texto(cache, texto_escolhido, algoritmo_escolhido)
         inserir_texto(cache, texto_escolhido)
     else:
