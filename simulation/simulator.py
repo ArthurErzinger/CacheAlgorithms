@@ -29,8 +29,6 @@ def modo_simulacao():
             resultados.append(resultado)
         usuario += 1
 
-
-    #print(resultados)
     gerar_graficos(resultados)
     melhor_algoritmo = (relatorio_terminal(resultados))
     escolher_algoritmo(melhor_algoritmo)

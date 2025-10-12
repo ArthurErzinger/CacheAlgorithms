@@ -34,7 +34,7 @@ def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
     if algoritmo_escolhido == "LRU":
         lru_substituir(cache, texto_escolhido)
     elif algoritmo_escolhido == "FIFO":
-        pass
+        fifo_substituir(cache, texto_escolhido)
     elif algoritmo_escolhido == "MRU":
         mru_substituir(cache, texto_escolhido)
     else:
