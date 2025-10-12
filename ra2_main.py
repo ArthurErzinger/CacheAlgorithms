@@ -24,7 +24,6 @@ while True:
         elif escolha == -1:
             print("\nEntrando no modo de simulação...\n")
             modo_simulacao()
-            print("\nSimulação concluída.\n")
 
         elif 1 <= escolha <= 100:
             inicio = time.perf_counter()

@@ -38,7 +38,7 @@ def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
     elif algoritmo_escolhido == "MRU":
         mru_substituir(cache, texto_escolhido)
     else:
-        pass
+        return print("Algoritmo não reconhecido")
 
 def carregar_texto(texto_escolhido):
     # Monta o caminho completo até o arquivo
