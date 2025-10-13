@@ -4,9 +4,10 @@ Este projeto, desenvolvido como parte da Atividade Avaliativa RA2, simula e comp
 
 ## Integrantes do Grupo
 
-*   Arthur
-*   (Nome do Aluno C)
-*   (Nome do Aluno D)
+*   Anderson Cesar de Azevedo de Souza Filho
+*   Arthur Erzinger de Lima
+*   Mateus Marochi Andretta de CastroMateus Marochi Andretta de Castro
+*   Matheus Mazzucco dos Santos
 
 ## Descrição do Projeto
 
