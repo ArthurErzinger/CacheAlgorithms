@@ -6,7 +6,7 @@ Este projeto, desenvolvido como parte da Atividade Avaliativa RA2, simula e comp
 
 *   Anderson Cesar de Azevedo de Souza Filho
 *   Arthur Erzinger de Lima
-*   Mateus Marochi Andretta de CastroMateus Marochi Andretta de Castro
+*   Mateus Marochi Andretta de Castro
 *   Matheus Mazzucco dos Santos
 
 ## Descrição do Projeto
