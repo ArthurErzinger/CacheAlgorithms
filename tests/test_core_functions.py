@@ -11,9 +11,9 @@ class TestCoreFunctions(unittest.TestCase):
         self.assertTrue(check_tamanho({1: {}, 2: {}, 3: {}, 4: {}, 5: {}}, 5))
 
     @patch("builtins.open", new_callable=mock_open, read_data='{"algorithm": "TEST_ALGO"}')
-    def test_load_algoritmo(self, mock_file):
-        algoritmo = load_algoritmo()
-        self.assertEqual(algoritmo, "TEST_ALGO")
+    def test_load_settings(self, mock_file):
+        settings = load_settings()
+        self.assertEqual(settings, {"algorithm": "TEST_ALGO"})
         mock_file.assert_called_with("core/settings.json", "r", encoding="utf-8")
 
     @patch("core.functions.carregar_texto", return_value="conteudo do texto")

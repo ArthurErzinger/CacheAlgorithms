@@ -4,6 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 import json
+from core.functions import carregar_texto
 
 
 def sorteio_aleatorio():
@@ -17,42 +18,43 @@ def sorteio_ponderado():
     return random.choices(range(1, 101), weights=pesos, k=1)[0]
 
 def simular_algoritmo(nome_algoritmo, func_substituir, sorteio_func, simulation_runs, cache_size):
-    cache = {}
-    total_hits = 0
-    total_misses = 0
+    cache = {} #Inicia a simulação com um cache zerado
+    total_hits = 0 #Contador de hits
+    total_misses = 0 #Contador de misses
     tempos = []
 
     for _ in range(simulation_runs):
         texto_escolhido = int(sorteio_func())  # garante que é inteiro
         inicio = time.perf_counter()
 
-        # --- Se o texto já está no cache → HIT
+        #Texto já está no cache = hit
         if texto_escolhido in cache:
             total_hits += 1
             cache[texto_escolhido]["last_used"] = time.time()  # atualiza timestamp
 
         # --- Se o texto não está no cache → MISS
         else:
+            time.sleep(1)
             total_misses += 1
+            texto = carregar_texto(str(texto_escolhido))
 
-            # Se o cache estiver cheio, substitui usando o algoritmo correspondente
+            # Se o cache estiver cheio, remove um item antigo antes de adicionar o novo
             if len(cache) >= cache_size:
-                if func_substituir.__name__ == "second_chance_substituir":
-                    ponteiro = func_substituir(cache, texto_escolhido, ponteiro)
-                else:
-                    func_substituir(cache, texto_escolhido)
-            else:
-                # adiciona o texto novo com os campos que os algoritmos precisam
-                cache[texto_escolhido] = {"R": 1, "last_used": time.time()}
+                func_substituir(cache, texto_escolhido)
+
+            # Adiciona o novo item ao cache
+            cache[texto_escolhido] = {"conteudo": texto, "last_used": time.time()}
 
         fim = time.perf_counter()
         tempos.append(fim - inicio)
+
+    tempo_medio = (sum(tempos) / len(tempos)) * 1000
 
     return {
         "algoritmo": nome_algoritmo,
         "hits": total_hits,
         "misses": total_misses,
-        "tempo_medio_ms": (sum(tempos) / len(tempos)) * 1000
+        "tempo_medio_ms": tempo_medio
     }
 
 def gerar_graficos(resultados):

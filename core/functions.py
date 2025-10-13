@@ -1,7 +1,4 @@
-import time
-import os
-import json
-import random
+import time, os, json, random
 from algorithms.LRU import lru_substituir
 from algorithms.FIFO import fifo_substituir
 from algorithms.MRU import mru_substituir
@@ -21,36 +18,30 @@ def check_cache(cache, texto_escolhido, tamanho_maximo):
         if chave == texto_escolhido:
             cache[chave]["last_used"] = time.time()
             print(cache[chave]["conteudo"])
-            return
+            return None
 
     # Se terminar o loop sem encontrar, ele irá atrás do texto usando o indice e irá inclui-lo no cache
-    time.sleep(random.uniform(0.001, 0.01)) #Simular uma leitura em um disco com leitura lenta
+    time.sleep(1) #Simular uma leitura em um disco com leitura lenta
     if check_tamanho(cache, tamanho_maximo):
         retirar_texto(cache, texto_escolhido, algoritmo_escolhido)
-        inserir_texto(cache, texto_escolhido)
-    else:
-        inserir_texto(cache, texto_escolhido)
+
+    inserir_texto(cache, texto_escolhido)
 
     print(cache[texto_escolhido]["conteudo"])
 
     return None
 
 def retirar_texto(cache, texto_escolhido, algoritmo_escolhido):
-    algoritmos = {
-        "LRU": lru_substituir,
-        "FIFO": fifo_substituir,
-        "MRU": mru_substituir
-    }
-
-    func = algoritmos.get(algoritmo_escolhido)
-
-    if func:
-        func(cache, texto_escolhido)
+    if algoritmo_escolhido == "FIFO":
+        fifo_substituir(cache, texto_escolhido)
+    elif algoritmo_escolhido == "MRU":
+        mru_substituir(cache, texto_escolhido)
+    elif algoritmo_escolhido == "LRU":
+        lru_substituir(cache, texto_escolhido)
     else:
-        print("Algoritmo não reconhecido")
+        print("Algoritmo inválido.\nCheque o arquivo core/settings.json")
 
 def carregar_texto(texto_escolhido):
-    # Monta o caminho completo até o arquivo
     caminho = os.path.join("texts", f"{texto_escolhido}.txt")
 
     with open(caminho, "r", encoding="utf-8") as arquivo:
@@ -60,9 +51,8 @@ def carregar_texto(texto_escolhido):
 
 def inserir_texto(cache, texto_escolhido):
     texto = carregar_texto(texto_escolhido)
-    cache[texto_escolhido] = {"conteudo": texto, "freq": 1, "last_used": time.time()}
+    cache[texto_escolhido] = {"conteudo": texto, "last_used": time.time()}
     return None
-
 
 def check_tamanho(cache, tamanho_maximo):
     return len(cache) >= tamanho_maximo

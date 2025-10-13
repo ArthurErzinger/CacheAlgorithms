@@ -1,239 +1,102 @@
-# 🧠 Algoritmos de Cache — RA2
-
-Aplicativo de leitura de textos com **cache em memória** (capacidade configurável) e **modo de simulação** para comparar algoritmos de substituição.
-
-> **Linguagem:** Python
-> **Arquivo principal:** `ra2_main.py`
-> **Textos:** 100 arquivos em `texts/` (`1.txt` … `100.txt`)
-> **Gráficos da simulação:** gerados em `docs/`
-
----
-
-## ⚡ Como executar (passo a passo)
-
-> Esta é a parte mais importante: **rodar o seu código rapidamente**.
-
-### 1) Entrar na pasta do projeto
-
-```bash
-# se você acabou de extrair o .zip
-cd CacheAlgorithms
-```
-
-### 2) Criar e ativar um ambiente virtual
-
-```bash
-# Linux/Mac
-python3 -m venv .venv
-source .venv/bin/activate
+# Simulação de Algoritmos de Cache
 
-# Windows (PowerShell)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+Este projeto, desenvolvido como parte da Atividade Avaliativa RA2, simula e compara o desempenho de diferentes algoritmos de substituição de cache para um aplicativo de leitura de textos.
 
-### 3) Instalar dependências
+## Integrantes do Grupo
 
-> Evita o erro “externally-managed-environment”. **Sempre** ative o venv antes de instalar.
+*   Arthur
+*   (Nome do Aluno C)
+*   (Nome do Aluno D)
 
-```bash
-pip install -r requirements.txt
-# caso matplotlib não esteja no requirements
-pip install matplotlib
-```
+## Descrição do Projeto
 
-### 4) Rodar o programa
+A empresa "Texto é Vida" precisa de um aplicativo de terminal (Windows/Linux) que minimize o tempo de carregamento de 100 arquivos de texto armazenados em um disco lento. Para isso, foi implementado um sistema de cache em memória capaz de armazenar até 10 textos.
 
-```bash
-python ra2_main.py
-```
+O projeto avalia três algoritmos de substituição de cache (FIFO, LRU, MRU) para determinar o mais eficiente para a demanda da empresa. A avaliação é feita através de um modo de simulação que mede o tempo de acesso, a taxa de acertos (`hit rate`) e as falhas (`misses`) sob diferentes padrões de acesso aos textos.
 
-Você verá o menu:
+## Como Executar o Projeto
 
-```
-=== SISTEMA DE LEITURA - TEXTO É VIDA ===
-Digite o número do texto que deseja abrir. (1-100)
-Digite 0 para sair.
-Digite -1 para entrar no modo de simulação.
-Número do texto: _
-```
+### Pré-requisitos
 
-* **Leitura normal:** digite um número de `1` a `100` → o texto é exibido e o tempo (ms) é mostrado.
-* **Sair:** digite `0`.
-* **Simulação:** digite `-1` (detalhes abaixo).
+*   Python 3.8 ou superior
+*   `pip` (gerenciador de pacotes do Python)
 
----
+### Passos para Execução
 
-## 🏗️ Estrutura do repositório
+1.  **Clone o repositório:**
+    ```bash
+    git clone <URL_DO_REPOSITORIO>
+    cd CacheAlgorithms
+    ```
 
-```
-CacheAlgorithms/
-├─ algorithms/                 # Algoritmos de reposição do cache
-│  ├─ FIFO.py                  # fifo_substituir(...)
-│  ├─ LRU.py                   # lru_substituir(...)
-│  └─ MRU.py                   # mru_substituir(...)  ← algoritmo “extra”
-│
-├─ core/
-│  ├─ functions.py             # check_cache, leitura de arquivos, temporização, inserção/remoção
-│  └─ settings.json            # {"algorithm": "MRU" | "LRU" | "FIFO"}
-│
-├─ simulation/
-│  └─ simulator.py             # modo de simulação e geração de gráficos
-│
-├─ texts/                      # 100 textos (1.txt ... 100.txt)
-│
-├─ docs/                       # gráficos gerados pela simulação
-│  ├─ Aleatório_hits_misses.png
-│  ├─ Aleatório_hit_rate.png
-│  ├─ Aleatório_tempo.png
-│  ├─ Poisson_hits_misses.png
-│  ├─ Poisson_hit_rate.png
-│  ├─ Poisson_tempo.png
-│  ├─ Ponderado_hits_misses.png
-│  ├─ Ponderado_hit_rate.png
-│  └─ Ponderado_tempo.png
-│
-├─ ra2_main.py                 # loop principal (menu)
-└─ requirements.txt            # numpy (e demais libs); instale também matplotlib
-```
+2.  **Crie e ative um ambiente virtual (Recomendado):**
 
-> Observação: se houver uma pasta `venv/` no ZIP, **não use**. Crie e ative **seu próprio** `.venv` como mostrado acima.
+    *   **Em Linux/macOS:**
+        ```bash
+        python3 -m venv venv
+        source venv/bin/activate
+        ```
 
----
+    *   **Em Windows:**
+        ```bash
+        python -m venv venv
+        .\venv\Scripts\activate
+        ```
 
-## ⚙️ Execução no modo **normal** (leitura)
+3.  **Instale as dependências:**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-1. **Capacidade do cache**
-   No código principal há uma variável de capacidade (ex.: `tamanho_maximo`).
-   Para cumprir o enunciado (**até 10 textos em cache**), **defina `10`**:
+4.  **Execute o programa:**
+    ```bash
+    python ra2_main.py
+    ```
 
-   ```python
-   tamanho_maximo = 10
-   ```
+### Modos de Operação
 
-2. **Escolha do algoritmo durante o uso normal**
-   Arquivo: `core/settings.json`
+*   **Modo de Leitura:** Ao iniciar, o programa pedirá o número de um texto (1 a 100). O sistema carregará o texto, usando o cache para acelerar o processo. Digite `0` para sair.
+*   **Modo de Simulação:** Digite `-1` para iniciar o modo de simulação. O programa testará os algoritmos de cache com 3 usuários e 3 distribuições de acesso diferentes, gerando gráficos de desempenho na pasta `/docs`.
 
-   ```json
-   { "algorithm": "MRU" }
-   ```
+## Estrutura de Diretórios
 
-   Valores aceitos: `"FIFO"`, `"LRU"`, `"MRU"`.
+*   `/core/`: Módulo principal com a interface para o usuário e a estrutura base do projeto.
+*   `/algorithms/`: Módulos dos algoritmos de cache (FIFO, LRU, MRU).
+*   `/simulation/`: Módulo responsável pelo modo de simulação e geração de dados.
+*   `/texts/`: Os 100 arquivos de texto.
+*   `/docs/`: Documentação e gráficos gerados pela simulação.
+*   `ra2_main.py`: Arquivo principal do projeto.
+*   `README.md`: Este arquivo.
 
-3. **Fluxo de leitura**
+## Relatório de Testes
 
-   * Se o texto estiver no cache → **cache hit** (retorno rápido);
-   * Caso contrário → carrega de `texts/<n>.txt`, aplica a política de reposição se necessário (**cache miss**), e imprime;
-   * O tempo de operação é medido (ms) e exibido no terminal.
+Conforme solicitado, cada módulo foi testado para garantir seu correto funcionamento.
 
----
+### Testes do Módulo `core` (Aluno A)
 
-## 🧪 Modo de **simulação** (comparação entre algoritmos)
+*   **Funcionalidade Testada:** Interação com o usuário, leitura de entrada (textos, 0 para sair, -1 para simulação) e chamada correta dos módulos de cache.
+*   **Como foi testado:** Execução manual do `ra2_main.py` e inserção de valores válidos (1-100), inválidos (letras, números fora do range) e de controle (0, -1).
+*   **Resultados:** O loop principal se comporta como esperado, tratando entradas inválidas e direcionando a aplicação para os modos corretos. A integração com a função de verificação de cache foi validada.
 
-Para entrar:
+### Testes do Módulo `algorithms`
 
-```
-Número do texto: -1
-```
+*   **FIFO (Aluno B):**
+    *   **Funcionalidade Testada:** Lógica de inserção e remoção "First-In, First-Out".
+    *   **Como foi testado:** Foi criado um script de teste (`/tests/test_algorithms.py`) que instancia o cache FIFO, adiciona elementos até sua capacidade máxima e verifica se, ao adicionar um novo elemento, o mais antigo é removido.
+    *   **Resultados:** O algoritmo removeu corretamente o primeiro item inserido quando o cache atingiu sua capacidade máxima e um novo item foi adicionado.
 
-O script `simulation/simulator.py` executa **200 solicitações** por padrão de sorteio e por algoritmo, gerando **gráficos comparativos** em `docs/`.
+*   **LRU (Aluno C):**
+    *   **Funcionalidade Testada:** Lógica de remoção do item "Menos Recentemente Usado".
+    *   **Como foi testado:** (Descrever aqui os testes, similar ao FIFO. Ex: script que enche o cache, acessa um item antigo para torná-lo "recentemente usado" e verifica se outro item é removido na próxima inserção).
+    *   **Resultados:** (Descrever os resultados).
 
-### Padrões de sorteio implementados
+*   **MRU (Aluno D):**
+    *   **Funcionalidade Testada:** Lógica de remoção do item "Mais Recentemente Usado".
+    *   **Como foi testado:** (Descrever aqui os testes, similar ao FIFO).
+    *   **Resultados:** (Descrever os resultados).
 
-* **Aleatório puro** — `random.randint(1, 100)`
-* **Poisson** — tendência a repetir valores: `np.random.poisson(50) % 100 + 1`
-* **Ponderado (43%)** — textos **30–40** têm **43% de chance**; os demais dividem **57%**
+### Testes do Módulo `simulation` (Aluno D)
 
-### Algoritmos comparados
-
-* **FIFO** — First-In, First-Out
-* **LRU** — Least Recently Used
-* **MRU** — Most Recently Used (**algoritmo extra**, serve como o “não visto em aula”)
-
-### Saída da simulação (em `docs/`)
-
-* `*_hits_misses.png` — contagem de hits/misses
-* `*_hit_rate.png` — taxa de acerto (%)
-* `*_tempo.png` — tempo médio de acesso (ms)
-
-> **Dica:** para simulações mais longas, aumente o range de iterações em `simulation/simulator.py` (ex.: `range(200)` → `range(500)`).
-
----
-
-## 🧮 Métricas coletadas
-
-| Métrica        | Descrição                                                           |
-| -------------- | ------------------------------------------------------------------- |
-| **Cache Hit**  | Texto solicitado já estava no cache                                 |
-| **Cache Miss** | Texto precisou ser carregado do disco                               |
-| **Tempo (ms)** | Duração por solicitação (carregamento + exibição), em milissegundos |
-
----
-
-## 🧩 Algoritmos de substituição implementados
-
-* **FIFO** (`algorithms/FIFO.py`) — remove o item mais antigo.
-* **LRU** (`algorithms/LRU.py`) — remove o item **menos recentemente usado**.
-* **MRU** (`algorithms/MRU.py`) — remove o item **mais recentemente usado** (opção extra).
-
-> No **uso normal**, o algoritmo ativo é lido de `core/settings.json`.
-> Na **simulação**, cada algoritmo é instanciado diretamente em `simulation/simulator.py`.
-
----
-
-## ✅ Pré-requisitos
-
-* **Python 3.10+** (recomendado 3.12)
-* Pacotes:
-
-  * `numpy` (listado em `requirements.txt`)
-  * `matplotlib` (instale com `pip install matplotlib` se não estiver no requirements)
-
----
-
-## 🧯 Troubleshooting (erros comuns)
-
-* **`externally-managed-environment` ao instalar pacotes**
-  Você está instalando fora de um **venv**. Crie e ative o venv (seção “Como executar”).
-
-* **`ModuleNotFoundError: matplotlib`**
-  Rode `pip install matplotlib` (além do `pip install -r requirements.txt`).
-
-* **Algoritmo não encontrado na simulação**
-  Confirme o dicionário de algoritmos em `simulation/simulator.py`. Exemplo:
-
-  ```python
-  from algorithms.FIFO import fifo_substituir
-  from algorithms.LRU import lru_substituir
-  from algorithms.MRU import mru_substituir
-
-  algoritmos = {
-      "FIFO": fifo_substituir,
-      "LRU":  lru_substituir,
-      "MRU":  mru_substituir,
-  }
-  ```
-
-* **Capacidade do cache diferente do solicitado**
-  Ajuste a variável de capacidade (ex.: `tamanho_maximo = 10`) no arquivo principal.
-
----
-
-## 📚 O que o trabalho atende do enunciado
-
-* 100 textos em disco (`texts/`) com tamanho mínimo exigido;
-* Cache em memória com **capacidade máxima de 10 textos**;
-* **Três algoritmos** (FIFO, LRU e **MRU** como “extra”);
-* **Modo de simulação** com três padrões de sorteio (aleatório, Poisson, ponderado 43%);
-* Coleta de **cache hit/miss** e **tempo**, com **gráficos** para tomada de decisão.
-
----
-
-## 📄 Referências
-
-* Materiais da disciplina: **Aula 7 — CPU Cache** e **Aula 8 — Cache e SO** (Prof. Frank Coelho de Alcântara).
-* Textos: domínio público (ex.: Projeto Gutenberg).
-
----
-
-> **Observação:** por solicitação do aluno, este README **não** inclui a descrição individual do que cada integrante do grupo realizou.
+*   **Funcionalidade Testada:** Geração de padrões de acesso (aleatório, Poisson, ponderado), coleta de métricas (hit, miss, tempo) e criação dos gráficos.
+*   **Como foi testado:** O modo de simulação foi executado e os gráficos gerados na pasta `/docs` foram analisados para verificar se os dados eram consistentes e se os três padrões de distribuição foram aplicados.
+*   **Resultados:** A simulação foi concluída com sucesso, gerando 9 gráficos que correspondem às combinações de algoritmos e distribuições, com dados coerentes para análise de desempenho.

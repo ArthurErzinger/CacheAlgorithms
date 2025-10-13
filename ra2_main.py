@@ -27,11 +27,7 @@ while True:
             modo_simulacao()
 
         elif 1 <= escolha <= 100:
-            inicio = time.perf_counter()
             check_cache(cache, escolha, tamanho_maximo)
-            fim = time.perf_counter()
-            tempo_ms = (fim - inicio) * 1000
-            print(f"Levou {tempo_ms} ms")
 
         else:
             print("Escolha inválida. Digite um número entre 1 e 100, -1 ou 0.")

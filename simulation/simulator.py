@@ -26,6 +26,7 @@ def modo_simulacao():
 
     resultados = []
     usuario = 1
+
     for nome_sorteio, sorteio_func in sorteios.items():
         print(f"\nUsuário {usuario}:")
         for nome_algoritmo, func in algoritmos.items():
